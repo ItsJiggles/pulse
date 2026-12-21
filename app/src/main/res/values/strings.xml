@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Pulse</string>
+    <string name="notification_channel_name">Active Session</string>
+    <string name="notification_channel_desc">Keeps vibration patterns running smoothly when the screen is off.</string>
+    <string name="notification_title">Pulse is active</string>
+    <string name="notification_stop">Stop</string>
+</resources>
