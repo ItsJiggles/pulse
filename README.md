@@ -22,3 +22,7 @@ This machine does not currently have the Android SDK installed. To build and ins
 3. Run on a physical Android device with a vibration motor (`adb install app/build/outputs/apk/debug/app-debug.apk`).
 
 > **Note:** Android emulators do not have physical vibration hardware; the app detects this and shows a status banner without crashing.
+
+## Overlay Injector
+
+To inject the standalone draggable **Pulse** overlay (phone + Xbox Series S|X USB-C GIP 4-motor control) into another Android APK without modifying the original source code, see [overlay/README.md](overlay/README.md) and `overlay/inject.sh`.
