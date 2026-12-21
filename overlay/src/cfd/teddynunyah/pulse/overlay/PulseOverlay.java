@@ -586,7 +586,9 @@ public final class PulseOverlay {
     private void stopAll() {
         patternRunToken++;
         if (phoneVibrator != null) {
-            phoneVibrator.cancel();
+            try {
+                phoneVibrator.cancel();
+            } catch (SecurityException ignored) {}
         }
         if (inputManager != null) {
             for (int id : inputManager.getInputDeviceIds()) {
@@ -765,17 +767,21 @@ public final class PulseOverlay {
 
     private void vibratePhone(VibrationEffect effect) {
         if (phoneVibrator == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            VibrationAttributes attrs = new VibrationAttributes.Builder()
-                    .setUsage(VibrationAttributes.USAGE_ALARM)
-                    .build();
-            phoneVibrator.vibrate(effect, attrs);
-        } else {
-            AudioAttributes audioAttrs = new AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .setUsage(AudioAttributes.USAGE_ALARM)
-                    .build();
-            phoneVibrator.vibrate(effect, audioAttrs);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                VibrationAttributes attrs = new VibrationAttributes.Builder()
+                        .setUsage(VibrationAttributes.USAGE_ALARM)
+                        .build();
+                phoneVibrator.vibrate(effect, attrs);
+            } else {
+                AudioAttributes audioAttrs = new AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .build();
+                phoneVibrator.vibrate(effect, audioAttrs);
+            }
+        } catch (SecurityException ignored) {
+            // Host app lacks android.permission.VIBRATE; Xbox USB-C GIP still works.
         }
     }
 

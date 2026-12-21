@@ -1,0 +1,4 @@
+<resources>
+    <string name="xposed_app_name">Pulse Everywhere</string>
+    <string name="xposed_description">Adds the draggable Pulse haptic &amp; Xbox Series S|X USB-C overlay to every app.</string>
+</resources>
