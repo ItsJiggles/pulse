@@ -19,6 +19,7 @@ captures/
 
 # Outputs
 *.apk
+*.apk.idsig
 *.ap_
 *.aab
 *.dex
